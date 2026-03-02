@@ -1,0 +1,57 @@
+{
+    "model": {
+        "name": "facebook/mms-tts-ydd",
+        "type": "vits",
+        "description": "Meta MMS-TTS Yiddish (Eastern Yiddish, Hebrew script)",
+        "parameters": "83M"
+    },
+
+    "dataset": {
+        "name": "facebook/omnilingual-asr-corpus",
+        "subset": "ydd_Hebr",
+        "language": "yi",
+        "language_iso639_3": "ydd",
+        "script": "Hebr",
+        "expected_samples": 3000,
+        "audio_format": "wav",
+        "target_sample_rate": 16000,
+        "max_audio_length_sec": 15,
+        "min_audio_length_sec": 0.5
+    },
+
+    "training": {
+        "output_dir": "/app/checkpoints/yiddish-mms-tts",
+        "num_epochs": 200,
+        "batch_size": 32,
+        "learning_rate": 2e-4,
+        "weight_decay": 0.01,
+        "warmup_steps": 100,
+        "adam_beta1": 0.8,
+        "adam_beta2": 0.99,
+        "lr_decay": 0.999875,
+        "eval_split_ratio": 0.1,
+        "save_every_n_epochs": 20,
+        "log_every_n_steps": 50,
+        "mixed_precision": "fp16",
+        "gradient_checkpointing": true,
+        "max_grad_norm": 1.0,
+        "seed": 42,
+        "num_workers": 4,
+        "segment_size": 8192,
+        "c_mel": 45,
+        "c_kl": 1.0
+    },
+
+    "inference": {
+        "speaking_rate": 1.0,
+        "noise_scale": 0.667,
+        "noise_scale_duration": 0.8,
+        "sample_rate": 16000
+    },
+
+    "server": {
+        "host": "0.0.0.0",
+        "port": 8000,
+        "workers": 1
+    }
+}
